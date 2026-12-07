@@ -1,0 +1,45 @@
+
+[
+    {
+        "id": 1,
+        "nombre": "Manual administrativo",
+        "categoria": "Manuales",
+        "version": "1.2",
+        "estado": "Vigente"
+    },
+    {
+        "id": 2,
+        "nombre": "Procedimiento de compras",
+        "categoria": "Procedimientos",
+        "version": "2.0",
+        "estado": "Vigente"
+    },
+    {
+        "id": 3,
+        "nombre": "Política de seguridad",
+        "categoria": "Políticas",
+        "version": "1.1",
+        "estado": "Vigente"
+    },
+    {
+        "id": 4,
+        "nombre": "Manual de inducción",
+        "categoria": "Manuales",
+        "version": "1.0",
+        "estado": "Vigente"
+    },
+    {
+        "id": 5,
+        "nombre": "Control documental",
+        "categoria": "Procedimientos",
+        "version": "1.3",
+        "estado": "En revisión"
+    },
+    {
+        "id": 6,
+        "nombre": "Política de respaldo",
+        "categoria": "Políticas",
+        "version": "2.1",
+        "estado": "Vigente"
+    }
+]

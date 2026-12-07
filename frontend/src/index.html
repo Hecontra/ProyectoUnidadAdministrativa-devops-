@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Documentos Administrativos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor encabezado-contenido">
+            <div>
+                <h1>Gestión Documental</h1>
+                <p>Unidad Administrativa</p>
+            </div>
+
+            <div id="estado-api" class="estado-api" role="status">
+                Verificando servicio...
+            </div>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="presentacion">
+            <h2>Catálogo de documentos administrativos</h2>
+            <p>Consulta los documentos disponibles, sus categorías y versiones.</p>
+        </section>
+
+        <section class="indicadores" aria-label="Resumen del catálogo">
+
+            <article class="tarjeta">
+                <h3>Documentos disponibles</h3>
+                <span id="total-documentos" class="indicador">--</span>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Categorías</h3>
+                <span id="total-categorias" class="indicador">--</span>
+            </article>
+
+            <article class="tarjeta">
+                <h3>Estado del servicio</h3>
+                <span id="estado-servicio" class="indicador">Verificando</span>
+            </article>
+
+        </section>
+
+        <section class="catalogo">
+
+            <h2>Documentos disponibles</h2>
+
+            <div class="filtros">
+
+                <div class="campo">
+                    <label for="buscar-documento">Buscar documento</label>
+                    <input
+                        type="search"
+                        id="buscar-documento"
+                        placeholder="Ingrese el nombre del documento">
+                </div>
+
+                <div class="campo">
+                    <label for="filtro-categoria">Categoría</label>
+                    <select id="filtro-categoria">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+
+                <button type="button" id="actualizar-catalogo">
+                    Actualizar catálogo
+                </button>
+
+            </div>
+
+            <div id="mensaje-catalogo" class="mensaje" role="status">
+                Cargando documentos...
+            </div>
+
+            <div class="tabla-contenedor">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Documento</th>
+                            <th scope="col">Categoría</th>
+                            <th scope="col">Versión</th>
+                            <th scope="col">Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabla-documentos">
+                    </tbody>
+                </table>
+
+            </div>
+
+            <div class="catalogo-resumen">
+                <span id="cantidad-resultados">
+                    Esperando información...
+                </span>
+            </div>
+
+        </section>
+
+        <section class="informacion">
+            <h3>Información del sistema</h3>
+            <p>
+                Catálogo de documentos simulados proporcionados
+                mediante una API.
+            </p>
+            <p>
+                Entorno local desarrollado con Nginx,
+                Python Flask y Docker Compose.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="pie-pagina">
+        <p>Proyecto DevOps - Unidad Administrativa</p>
+        <p>Versión 1.0.0 | Entorno local de demostración</p>
+    </footer>
+
+</body>
+</html>
