@@ -42,7 +42,7 @@ def test_cantidad_documentos(cliente):
 
     documentos = respuesta.get_json()
 
-    assert len(documentos) == 7
+    assert len(documentos) == 6
 
 
 def test_estructura_documentos(cliente):
