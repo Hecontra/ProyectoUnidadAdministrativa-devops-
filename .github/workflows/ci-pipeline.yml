@@ -1,0 +1,55 @@
+
+name: Pipeline CI - Unidad Administrativa
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Build, Test y Deploy Simulado
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Verificar Docker
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Configurar entorno
+        run: |
+          cp .env.example .env
+
+      - name: Validar Docker Compose
+        run: |
+          docker compose config
+          docker compose config --quiet
+
+      - name: Build Frontend y API
+        run: |
+          docker compose build
+          docker images
+
+      - name: Test API
+        run: |
+          docker compose run --rm --no-deps api python -m pytest -v tests/
+
+      - name: Deploy simulado
+        run: |
+          echo "Build y pruebas completados correctamente."
+          echo "Configuracion Docker Compose validada."
+          echo "Comando de despliegue local:"
+          echo "docker compose up -d --build"
+          echo "Despliegue simulado satisfactorio."
+          echo "No se publicaron servicios externos."
